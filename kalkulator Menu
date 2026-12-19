@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kalkulator Menu — Kedai Sore; Sor Talok</title>
+    <meta name="description" content="Aplikasi kasir mobile Kalkulator Menu Kedai Sore; Sor Talok - Kedai Sore Weddang Organizer.">
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Warna & Font Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberBrand: '#ffbd59',
+                        amberDark: '#e59f35',
+                        amberSoft: '#FFF5E0',
+                        creamBg: '#FFFBF2',
+                        espresso: '#2C1E16',
+                        coffee: '#4A3428',
+                        coffeeLight: '#7D6354',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 6px 20px -6px rgba(44, 30, 22, 0.08)',
+                        'warm': '0 8px 20px -6px rgba(255, 189, 89, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#EDE4D3] text-espresso font-sans antialiased selection:bg-amberBrand/40 selection:text-espresso">
+
+    <!-- ==================== MOBILE-FIRST APP CONTAINER (MAX 430PX) ==================== -->
+    <div id="app-shell" class="max-w-[430px] mx-auto min-h-screen bg-[#FFFBF2] shadow-2xl relative overflow-x-hidden pb-44">
+
+        <!-- ==================== HEADER KASIR ==================== -->
+        <header class="relative overflow-hidden bg-gradient-to-b from-[#FFF5E0] to-[#FFFBF2] pt-4 pb-4 px-4 border-b border-amberBrand/30">
+            <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amberBrand/25 blur-2xl"></div>
+
+            <div class="relative flex items-center justify-between gap-2.5">
+                <!-- Identitas Kedai -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-amberBrand text-espresso flex items-center justify-center shadow-warm shrink-0 text-xl">
+                        🧮
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-espresso text-amberBrand text-[10px] font-extrabold uppercase tracking-wider">Kasir</span>
+                            <span class="text-[11px] font-bold text-amberDark truncate">/kalkulatormenu</span>
+                        </div>
+                        <h1 class="font-serif font-extrabold text-[17px] text-espresso leading-tight truncate mt-0.5">
+                            Kedai Sore; Sor Talok
+                        </h1>
+                        <p class="font-serif italic text-[11px] text-coffeeLight truncate">
+                            “Kedai Sore Weddang Organizer”
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Cepat ke Halaman Rekapan -->
+                <button
+                    type="button"
+                    id="header-rekapan-btn"
+                    onclick="window.switchTab('rekapan')"
+                    class="min-h-[44px] px-3 rounded-2xl bg-espresso text-amberBrand flex items-center gap-2 shadow-soft active:scale-95 transition-transform shrink-0 cursor-pointer"
+                    aria-label="Buka halaman Rekapan"
+                >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+                    </svg>
+                    <div class="text-left leading-tight">
+                        <span class="block text-[9px] text-[#FFFBF2]/75 font-medium">Rekapan</span>
+                        <span id="header-tx-count" class="block text-xs font-extrabold">0 Trx</span>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== HALAMAN 1: KASIR ==================== -->
+        <div id="page-kasir" class="block">
+            <!-- STICKY SEARCH & FILTER KATEGORI -->
+            <div class="sticky top-0 z-30 bg-[#FFFBF2]/95 backdrop-blur-md border-b border-amberBrand/25 px-4 pt-3 pb-3 shadow-sm">
+                <!-- Input Pencarian -->
+                <div class="relative mb-2.5">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-coffeeLight">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="menu-search"
+                        placeholder="Cari menu cepat (mis. pecel, indomie, es teh)..."
+                        class="w-full min-h-[42px] pl-10 pr-10 py-2 rounded-2xl bg-[#FFF5E0] border border-amberBrand/45 text-sm text-espresso placeholder-coffeeLight/75 focus:outline-none focus:ring-2 focus:ring-amberBrand focus:bg-white transition-all"
+                        aria-label="Cari menu"
+                    >
+                    <button
+                        type="button"
+                        id="clear-search"
+                        class="hidden absolute inset-y-0 right-0 w-10 items-center justify-center text-coffeeLight hover:text-espresso cursor-pointer"
+                        aria-label="Hapus pencarian"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Tab Filter Kategori Horizontal -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" role="tablist" aria-label="Filter Kategori Menu">
+                    <button type="button" data-filter="all" onclick="window.setCategoryFilter('all')" class="filter-btn cursor-pointer min-h-[38px] px-3.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all bg-espresso text-amberBrand shadow-sm shrink-0">
+                        Semua (33)
+                    </button>
+                    <button type="button" data-filter="berat" onclick="window.setCategoryFilter('berat')" class="filter-btn cursor-pointer min-h-[38px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-[#FFF5E0] text-coffee border border-amberBrand/35 shrink-0">
+                        🍛 Makanan Berat
+                    </button>
+                    <button type="button" data-filter="pendamping" onclick="window.setCategoryFilter('pendamping')" class="filter-btn cursor-pointer min-h-[38px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-[#FFF5E0] text-coffee border border-amberBrand/35 shrink-0">
+                        🍢 Pendamping
+                    </button>
+                    <button type="button" data-filter="minuman" onclick="window.setCategoryFilter('minuman')" class="filter-btn cursor-pointer min-h-[38px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-[#FFF5E0] text-coffee border border-amberBrand/35 shrink-0">
+                        ☕ Minuman
+                    </button>
+                </div>
+            </div>
+
+            <!-- KONTEN UTAMA KASIR -->
+            <main class="px-4 pt-4 space-y-6">
+                <!-- FORM ITEM TAMBAHAN / CUSTOM -->
+                <section class="rounded-2xl bg-[#FFF5E0] border border-amberBrand/50 p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-amberBrand text-espresso flex items-center justify-center text-xs font-extrabold">
+                            ＋
+                        </span>
+                        <div>
+                            <h2 class="font-bold text-xs text-espresso leading-tight">Item Tambahan / Custom</h2>
+                            <p class="text-[10px] text-coffeeLight">Tambah pesanan di luar daftar menu</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="text"
+                            id="custom-name"
+                            placeholder="Nama item (opsional)"
+                            class="w-[45%] min-h-[40px] px-3 py-1.5 rounded-xl bg-white border border-amberBrand/45 text-xs text-espresso placeholder-coffeeLight/70 focus:outline-none focus:ring-2 focus:ring-amberBrand"
+                        >
+                        <input
+                            type="number"
+                            id="custom-price"
+                            inputmode="numeric"
+                            min="100"
+                            step="500"
+                            placeholder="Harga (Rp)"
+                            class="w-[33%] min-h-[40px] px-3 py-1.5 rounded-xl bg-white border border-amberBrand/45 text-xs font-bold text-espresso placeholder-coffeeLight/70 focus:outline-none focus:ring-2 focus:ring-amberBrand"
+                        >
+                        <button
+                            type="button"
+                            id="add-custom-btn"
+                            onclick="window.addCustomItem()"
+                            class="w-[22%] min-h-[40px] rounded-xl bg-espresso hover:bg-coffee text-amberBrand font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition-transform shrink-0 cursor-pointer"
+                        >
+                            <span>Tambah</span>
+                        </button>
+                    </div>
+
+                    <!-- Daftar Item Custom Aktif -->
+                    <div id="custom-items-list" class="hidden mt-3 pt-2.5 border-t border-amberBrand/35 space-y-2"></div>
+                </section>
+
+                <!-- STATE KOSONG PENCARIAN -->
+                <div id="empty-search-state" class="hidden text-center py-8 px-4 bg-white rounded-2xl border border-amberBrand/30 shadow-soft">
+                    <div class="text-2xl mb-2">🔍</div>
+                    <h3 class="font-serif font-bold text-base text-espresso">Menu tidak ditemukan</h3>
+                    <p class="text-xs text-coffeeLight mt-1 mb-3">Coba kata kunci lain atau tampilkan semua menu.</p>
+                    <button
+                        type="button"
+                        onclick="window.resetSearchAndFilter()"
+                        class="min-h-[38px] px-4 rounded-xl bg-amberBrand text-espresso font-bold text-xs active:scale-95 transition-transform cursor-pointer"
+                    >
+                        Tampilkan Semua
+                    </button>
+                </div>
+
+                <!-- SECTION 1: MAKANAN BERAT -->
+                <section id="sec-berat" data-section="berat" class="menu-section">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-amberBrand/30">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🍛</span>
+                            <h2 class="font-serif font-bold text-lg text-espresso">Makanan Berat</h2>
+                        </div>
+                        <span class="text-[11px] font-bold text-coffeeLight bg-[#FFF5E0] px-2.5 py-0.5 rounded-full border border-amberBrand/35">11 Menu</span>
+                    </div>
+                    <div id="grid-berat" class="space-y-2.5"></div>
+                </section>
+
+                <!-- SECTION 2: MAKANAN PENDAMPING -->
+                <section id="sec-pendamping" data-section="pendamping" class="menu-section">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-amberBrand/30">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🍢</span>
+                            <h2 class="font-serif font-bold text-lg text-espresso">Makanan Pendamping</h2>
+                        </div>
+                        <span class="text-[11px] font-bold text-coffeeLight bg-[#FFF5E0] px-2.5 py-0.5 rounded-full border border-amberBrand/35">7 Menu</span>
+                    </div>
+                    <div id="grid-pendamping" class="space-y-2.5"></div>
+                </section>
+
+                <!-- SECTION 3: MINUMAN -->
+                <section id="sec-minuman" data-section="minuman" class="menu-section">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-amberBrand/30">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">☕</span>
+                            <h2 class="font-serif font-bold text-lg text-espresso">Minuman</h2>
+                        </div>
+                        <span class="text-[11px] font-bold text-coffeeLight bg-[#FFF5E0] px-2.5 py-0.5 rounded-full border border-amberBrand/35">15 Menu</span>
+                    </div>
+                    <div id="grid-minuman" class="space-y-2.5"></div>
+                </section>
+            </main>
+        </div>
+        <!-- ==================== END HALAMAN 1: KASIR ==================== -->
+
+        <!-- ==================== HALAMAN 2: REKAPAN ==================== -->
+        <div id="page-rekapan" class="hidden px-4 pt-4 space-y-5">
+
+            <!-- 1. FILTER PERIODE -->
+            <section class="flex items-center justify-between gap-2 bg-[#FFF5E0] p-2.5 rounded-2xl border border-amberBrand/45">
+                <div class="min-w-0 pl-1">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-amberDark">Periode Rekapan</span>
+                    <span id="rekapan-date-label" class="block text-xs font-bold text-espresso truncate"></span>
+                </div>
+                <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-amberBrand/35 shrink-0">
+                    <button type="button" data-period="today" onclick="window.setRekapanPeriod('today')" class="period-btn cursor-pointer min-h-[34px] px-3 rounded-lg text-[11px] font-extrabold bg-espresso text-amberBrand transition-all">
+                        Hari Ini
+                    </button>
+                    <button type="button" data-period="all" onclick="window.setRekapanPeriod('all')" class="period-btn cursor-pointer min-h-[34px] px-3 rounded-lg text-[11px] font-semibold text-coffee hover:bg-[#FFF5E0] transition-all">
+                        Semua Waktu
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. RINGKASAN KEUANGAN & TARGET OMSET -->
+            <section class="rounded-3xl bg-espresso text-[#FFFBF2] p-4 shadow-soft space-y-3.5 relative overflow-hidden">
+                <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-amberBrand/15 blur-2xl"></div>
+
+                <!-- Total Omset & Jumlah Transaksi -->
+                <div class="relative flex items-start justify-between gap-2">
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-wider text-[#FFFBF2]/70 font-semibold">Total Omset</span>
+                        <span id="rek-total-omzet" class="font-serif font-extrabold text-2xl text-amberBrand">Rp 0</span>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-xl bg-white/10 text-center shrink-0">
+                        <span id="rek-total-tx" class="block font-extrabold text-base text-white leading-none">0</span>
+                        <span class="text-[10px] text-[#FFFBF2]/70">Transaksi</span>
+                    </div>
+                </div>
+
+                <!-- Rincian Tunai & QRIS -->
+                <div class="relative grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <span class="block text-[10px] text-[#FFFBF2]/75">💵 Tunai</span>
+                        <span id="rek-tunai-total" class="font-extrabold text-sm text-white">Rp 0</span>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <span class="block text-[10px] text-[#FFFBF2]/75">📱 QRIS</span>
+                        <span id="rek-qris-total" class="font-extrabold text-sm text-white">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Total Modal & Estimasi Laba Bersih -->
+                <div class="relative grid grid-cols-2 gap-2 pt-3 border-t border-white/15 text-xs">
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <span class="block text-[10px] text-[#FFFBF2]/75">🛒 Total Modal</span>
+                        <span id="rek-total-modal" class="font-extrabold text-sm text-white">Rp 0</span>
+                    </div>
+                    <div id="rek-laba-box" class="bg-emerald-500/20 border border-emerald-400/35 rounded-xl p-2.5">
+                        <span class="block text-[10px] text-[#FFFBF2]/85">📈 Estimasi Laba</span>
+                        <span id="rek-total-laba" class="font-extrabold text-sm text-emerald-300">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Target / Perkiraan Omset -->
+                <div class="relative pt-3 border-t border-white/15 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="target-omzet-input" class="text-[11px] font-bold text-amberBrand">
+                            🎯 Target / Perkiraan Omset
+                        </label>
+                        <span id="target-percent-label" class="text-[11px] font-extrabold text-white">0%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="number"
+                            id="target-omzet-input"
+                            inputmode="numeric"
+                            min="0"
+                            step="10000"
+                            placeholder="Set target omset (Rp)..."
+                            class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-white/95 text-espresso text-xs font-bold placeholder-coffeeLight/70 focus:outline-none focus:ring-2 focus:ring-amberBrand"
+                        >
+                        <button
+                            type="button"
+                            onclick="window.saveTargetOmzet()"
+                            class="min-h-[38px] px-3.5 rounded-xl bg-amberBrand hover:bg-amberDark text-espresso font-extrabold text-xs active:scale-95 transition-transform shrink-0 cursor-pointer"
+                        >
+                            Simpan
+                        </button>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                        <div id="target-progress-bar" class="h-full rounded-full bg-amberBrand transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="target-status-text" class="text-[10px] text-[#FFFBF2]/75">Isi target omset untuk memantau pencapaian.</p>
+                </div>
+            </section>
+
+            <!-- 3. MODAL & BELANJA HARIAN -->
+            <section class="rounded-2xl bg-[#FFF5E0] border border-amberBrand/50 p-4 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-amberBrand text-espresso flex items-center justify-center text-base shrink-0">
+                        💼
+                    </span>
+                    <div>
+                        <h2 class="font-serif font-bold text-base text-espresso leading-tight">Modal & Belanja Harian</h2>
+                        <p class="text-[11px] text-coffeeLight">Catat pengeluaran bahan, gas, es batu, dll.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input
+                        type="text"
+                        id="modal-note"
+                        placeholder="Keterangan (mis. sayur, kopi)"
+                        class="w-[45%] min-h-[40px] px-3 py-1.5 rounded-xl bg-white border border-amberBrand/45 text-xs text-espresso placeholder-coffeeLight/70 focus:outline-none focus:ring-2 focus:ring-amberBrand"
+                    >
+                    <input
+                        type="number"
+                        id="modal-amount"
+                        inputmode="numeric"
+                        min="500"
+                        step="500"
+                        placeholder="Nominal (Rp)"
+                        class="w-[33%] min-h-[40px] px-3 py-1.5 rounded-xl bg-white border border-amberBrand/45 text-xs font-bold text-espresso placeholder-coffeeLight/70 focus:outline-none focus:ring-2 focus:ring-amberBrand"
+                    >
+                    <button
+                        type="button"
+                        onclick="window.addModalExpense()"
+                        class="w-[22%] min-h-[40px] rounded-xl bg-espresso hover:bg-coffee text-amberBrand font-extrabold text-xs flex items-center justify-center active:scale-95 transition-transform shrink-0 cursor-pointer"
+                    >
+                        Catat
+                    </button>
+                </div>
+
+                <div id="modal-list" class="space-y-2"></div>
+            </section>
+
+            <!-- 4. MENU TERBANYAK DIBELI (TOP MENU) -->
+            <section class="rounded-2xl bg-white border border-amberBrand/35 p-4 shadow-soft space-y-3">
+                <div class="flex items-center gap-2 pb-2 border-b border-amberBrand/25">
+                    <span class="w-8 h-8 rounded-xl bg-amberBrand/25 text-espresso flex items-center justify-center text-base shrink-0">
+                        🏆
+                    </span>
+                    <div>
+                        <h2 class="font-serif font-bold text-base text-espresso leading-tight">Menu Terbanyak Dibeli</h2>
+                        <p class="text-[11px] text-coffeeLight">Peringkat otomatis berdasarkan jumlah terjual</p>
+                    </div>
+                </div>
+
+                <div id="top-menu-list" class="space-y-3"></div>
+            </section>
+
+            <!-- 5. RIWAYAT TRANSAKSI & AKSI REKAPAN -->
+            <section class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-serif font-bold text-lg text-espresso">Riwayat Transaksi</h2>
+                    <button
+                        type="button"
+                        id="reset-all-btn"
+                        onclick="window.handleResetAllClick()"
+                        class="min-h-[34px] px-3 rounded-xl bg-red-50 border border-red-200 text-[11px] font-bold text-red-700 hover:bg-red-100 active:scale-95 transition-all cursor-pointer"
+                    >
+                        🗑️ Reset Semua Data
+                    </button>
+                </div>
+
+                <!-- Tombol Salin Rekapan ke WA -->
+                <button
+                    type="button"
+                    onclick="window.copyRekapanToWA()"
+                    class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-amberBrand hover:bg-amberDark text-espresso font-extrabold text-xs shadow-warm flex items-center justify-center gap-2 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                    <span>📋 Salin Rekapan ke WA</span>
+                </button>
+
+                <!-- Daftar Transaksi -->
+                <div id="rekapan-tx-list" class="space-y-2.5"></div>
+            </section>
+
+        </div>
+        <!-- ==================== END HALAMAN 2: REKAPAN ==================== -->
+
+        <!-- ==================== FLOATING CART BAR (HANYA TAMPIL SAAT KERANJANG > 0 & DI TAB KASIR) ==================== -->
+        <div
+            id="floating-bar"
+            class="hidden fixed bottom-[76px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-40"
+        >
+            <div class="bg-espresso text-[#FFFBF2] rounded-2xl p-3 shadow-2xl border border-amberBrand/50 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div class="w-10 h-10 rounded-xl bg-amberBrand text-espresso font-extrabold text-sm flex items-center justify-center shrink-0">
+                        <span id="bar-total-qty">0</span>
+                    </div>
+                    <div class="min-w-0 leading-tight">
+                        <span class="block text-[10px] text-[#FFFBF2]/75">Total Tagihan</span>
+                        <span id="bar-total-price" class="block font-extrabold text-base text-amberBrand truncate">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                        type="button"
+                        onclick="window.resetOrder()"
+                        class="min-h-[40px] px-3 rounded-xl bg-white/10 hover:bg-red-500/25 text-[#FFFBF2] hover:text-red-200 font-bold text-xs flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+                        aria-label="Reset pesanan"
+                    >
+                        Reset
+                    </button>
+                    <button
+                        type="button"
+                        onclick="window.openPaySheet()"
+                        class="min-h-[40px] px-4 rounded-xl bg-amberBrand hover:bg-amberDark text-espresso font-extrabold text-xs flex items-center justify-center gap-1 shadow-warm active:scale-95 transition-all cursor-pointer"
+                    >
+                        <span>Bayar</span>
+                        <span>›</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== BOTTOM NAVIGATION BAR (KASIR & REKAPAN) ==================== -->
+        <nav
+            id="bottom-nav"
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-[#FFFBF2]/95 backdrop-blur-md border-t border-amberBrand/35 px-3 py-2 shadow-[0_-6px_20px_-6px_rgba(44,30,22,0.12)]"
+            aria-label="Navigasi Halaman"
+        >
+            <div class="grid grid-cols-2 gap-2">
+                <button
+                    type="button"
+                    id="nav-kasir"
+                    onclick="window.switchTab('kasir')"
+                    class="cursor-pointer min-h-[48px] rounded-2xl bg-espresso text-amberBrand font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
+                >
+                    <span>🧮</span>
+                    <span>Kasir</span>
+                </button>
+
+                <button
+                    type="button"
+                    id="nav-rekapan"
+                    onclick="window.switchTab('rekapan')"
+                    class="cursor-pointer min-h-[48px] rounded-2xl bg-[#FFF5E0] text-coffee border border-amberBrand/35 font-bold text-xs flex items-center justify-center gap-2 transition-all"
+                >
+                    <span>📊</span>
+                    <span>Rekapan</span>
+                    <span id="nav-tx-badge" class="px-1.5 py-0.5 rounded-full bg-amberBrand text-espresso text-[10px] font-extrabold leading-none">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== BOTTOM SHEET PEMBAYARAN (HIDDEN / DISPLAY:NONE SAAT TERTUTUP) ==================== -->
+        <div id="pay-sheet-overlay" class="hidden fixed inset-0 z-50" aria-modal="true" role="dialog" aria-labelledby="pay-sheet-title">
+            <!-- Backdrop Gelap -->
+            <div onclick="window.closePaySheet()" class="absolute inset-0 bg-espresso/60 backdrop-blur-[2px]"></div>
+
+            <!-- Panel Bottom Sheet -->
+            <div class="fixed inset-x-0 bottom-0 flex justify-center pointer-events-none">
+                <div class="pointer-events-auto w-full max-w-[430px] bg-[#FFFBF2] rounded-t-3xl shadow-2xl border-t border-amberBrand/50 max-h-[88vh] flex flex-col">
+                    <!-- Header Bottom Sheet -->
+                    <div class="px-5 pt-3 pb-3 border-b border-amberBrand/25 shrink-0">
+                        <div class="w-12 h-1.5 rounded-full bg-amberBrand/50 mx-auto mb-2.5"></div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 id="pay-sheet-title" class="font-serif font-bold text-xl text-espresso">Pembayaran Kasir</h3>
+                                <p class="text-[11px] text-coffeeLight">Hitung kembalian & simpan transaksi</p>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="window.closePaySheet()"
+                                class="w-10 h-10 rounded-xl bg-[#FFF5E0] text-espresso border border-amberBrand/40 flex items-center justify-center font-bold text-base active:scale-95 transition-transform cursor-pointer"
+                                aria-label="Tutup pembayaran"
+                            >
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Body Scrollable -->
+                    <div class="px-5 py-4 overflow-y-auto flex-1 space-y-4">
+                        <!-- Daftar Pesanan -->
+                        <div>
+                            <span class="block text-[11px] font-bold text-coffee uppercase tracking-wide mb-2">Rincian Pesanan</span>
+                            <div id="pay-items-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <!-- Total Tagihan -->
+                        <div class="p-3.5 rounded-2xl bg-[#FFF5E0] border border-amberBrand/50 flex items-center justify-between">
+                            <div>
+                                <span class="block text-[11px] font-bold text-coffeeLight uppercase">Total Bayar</span>
+                                <span id="pay-item-count-label" class="text-[11px] text-coffee font-medium">0 item</span>
+                            </div>
+                            <span id="pay-total-display" class="font-serif font-extrabold text-2xl text-espresso">Rp 0</span>
+                        </div>
+
+                        <!-- Pilih Metode Pembayaran -->
+                        <div>
+                            <span class="block text-[11px] font-bold text-coffee uppercase tracking-wide mb-2">Metode Pembayaran</span>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button
+                                    type="button"
+                                    id="method-tunai"
+                                    onclick="window.setPaymentMethod('tunai')"
+                                    class="cursor-pointer min-h-[44px] rounded-xl border-2 border-amberBrand bg-amberBrand/25 text-espresso font-extrabold text-xs flex items-center justify-center gap-2 transition-all"
+                                >
+                                    <span>💵</span>
+                                    <span>Tunai</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="method-qris"
+                                    onclick="window.setPaymentMethod('qris')"
+                                    class="cursor-pointer min-h-[44px] rounded-xl border border-amberBrand/35 bg-white text-coffee font-bold text-xs flex items-center justify-center gap-2 transition-all"
+                                >
+                                    <span>📱</span>
+                                    <span>QRIS</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kalkulator Tunai -->
+                        <div id="tunai-section" class="space-y-3 p-3.5 rounded-2xl bg-white border border-amberBrand/35 shadow-sm">
+                            <div>
+                                <label for="cash-received-input" class="block text-[11px] font-bold text-coffee uppercase tracking-wide mb-1.5">
+                                    Uang Bayar (Rp)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="cash-received-input"
+                                    inputmode="numeric"
+                                    min="0"
+                                    step="500"
+                                    placeholder="Masukkan nominal uang..."
+                                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FFF5E0] border border-amberBrand/50 text-base font-extrabold text-espresso focus:outline-none focus:ring-2 focus:ring-amberBrand focus:bg-white"
+                                >
+                            </div>
+
+                            <!-- Tombol Cepat Nominal -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="window.setQuickCash('exact')" class="cursor-pointer min-h-[34px] px-3 rounded-lg bg-espresso text-amberBrand text-[11px] font-bold active:scale-95 transition-transform">
+                                    Uang Pas
+                                </button>
+                                <button type="button" onclick="window.setQuickCash(10000)" class="cursor-pointer min-h-[34px] px-2.5 rounded-lg bg-[#FFF5E0] border border-amberBrand/45 text-espresso text-[11px] font-bold active:scale-95 transition-transform">
+                                    10rb
+                                </button>
+                                <button type="button" onclick="window.setQuickCash(20000)" class="cursor-pointer min-h-[34px] px-2.5 rounded-lg bg-[#FFF5E0] border border-amberBrand/45 text-espresso text-[11px] font-bold active:scale-95 transition-transform">
+                                    20rb
+                                </button>
+                                <button type="button" onclick="window.setQuickCash(50000)" class="cursor-pointer min-h-[34px] px-2.5 rounded-lg bg-[#FFF5E0] border border-amberBrand/45 text-espresso text-[11px] font-bold active:scale-95 transition-transform">
+                                    50rb
+                                </button>
+                                <button type="button" onclick="window.setQuickCash(100000)" class="cursor-pointer min-h-[34px] px-2.5 rounded-lg bg-[#FFF5E0] border border-amberBrand/45 text-espresso text-[11px] font-bold active:scale-95 transition-transform">
+                                    100rb
+                                </button>
+                            </div>
+
+                            <!-- Status Kembalian / Kurang -->
+                            <div id="change-status-box" class="p-3 rounded-xl bg-[#FFF5E0] border border-amberBrand/35 flex items-center justify-between">
+                                <span id="change-status-label" class="text-xs font-bold text-coffeeLight">Kembalian</span>
+                                <span id="change-status-value" class="font-extrabold text-base text-espresso">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Info QRIS -->
+                        <div id="qris-section" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0">
+                                📱
+                            </div>
+                            <div class="text-xs text-emerald-900">
+                                <p class="font-bold">Pembayaran Non-Tunai (QRIS)</p>
+                                <p class="text-[11px] text-emerald-700 mt-0.5">Pastikan nominal QRIS sesuai dengan total tagihan di atas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Aksi -->
+                    <div class="px-5 pt-3 pb-5 border-t border-amberBrand/25 bg-[#FFFBF2] grid grid-cols-5 gap-2.5 shrink-0">
+                        <button
+                            type="button"
+                            onclick="window.copyCurrentReceipt()"
+                            class="col-span-2 min-h-[48px] px-3 rounded-2xl bg-[#FFF5E0] hover:bg-amberBrand/35 text-espresso border border-amberBrand/50 font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer"
+                        >
+                            <span>📋 Salin Struk WA</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="window.saveTransaction()"
+                            class="col-span-3 min-h-[48px] px-3 rounded-2xl bg-amberBrand hover:bg-amberDark text-espresso font-extrabold text-xs shadow-warm flex items-center justify-center gap-1 active:scale-95 transition-all cursor-pointer"
+                        >
+                            <span>✅ Simpan Transaksi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TOAST NOTIFICATION (RINGAN DI ATAS LAYAR) ==================== -->
+        <div
+            id="toast-box"
+            class="hidden fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] z-[60] pointer-events-none"
+        >
+            <div class="bg-espresso text-[#FFFBF2] px-4 py-3 rounded-2xl shadow-2xl border border-amberBrand/50 flex items-center gap-2.5 text-xs font-semibold">
+                <span id="toast-icon" class="text-base shrink-0">✅</span>
+                <span id="toast-message">Notifikasi</span>
+            </div>
+        </div>
+
+    </div>
+    <!-- ==================== END MOBILE-FIRST APP CONTAINER ==================== -->
+
+    <!-- ==================== JAVASCRIPT LOGIC (100% SAFE & SELF-CONTAINED) ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =====================================================================
+            // 1. SAFE STORAGE WRAPPER (ANTI-CRASH DI IFRAME SANDBOX / PRIVATE MODE)
+            // =====================================================================
+            const memoryFallback = {};
+
+            function safeGetStorage(key, defaultValue) {
+                try {
+                    const raw = window.localStorage.getItem(key);
+                    if (raw === null || raw === undefined) {
+                        return memoryFallback[key] !== undefined ? memoryFallback[key] : defaultValue;
+                    }
+                    return JSON.parse(raw);
+                } catch (e) {
+                    return memoryFallback[key] !== undefined ? memoryFallback[key] : defaultValue;
+                }
+            }
+
+            function safeSetStorage(key, value) {
+                memoryFallback[key] = value;
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    // Fallback aman di memori sudah tersimpan di memoryFallback
+                }
+            }
+
+            function safeRemoveStorage(key) {
+                delete memoryFallback[key];
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {
+                    // Fallback aman di memori sudah terhapus
+                }
+            }
+
+            const STORAGE_KEYS = {
+                TX: 'kedai_sore_tx_v2',
+                MODAL: 'kedai_sore_modal_v2',
+                TARGET: 'kedai_sore_target_v2'
+            };
+
+            // =====================================================================
+            // 2. DATA LENGKAP 33 MENU KEDAI SORE; SOR TALOK
+            // =====================================================================
+            const MENU_DATA = [
+                // Makanan Berat (11)
+                { id: 'mb-1', category: 'berat', name: 'Nasi kucing porsi kecil', price: 3000, favorite: false, icon: '🍙' },
+                { id: 'mb-2', category: 'berat', name: 'Nasi kucing porsi normal', price: 5000, favorite: false, icon: '🍚' },
+                { id: 'mb-3', category: 'berat', name: 'Nasi pecel', price: 5000, favorite: false, icon: '🍛' },
+                { id: 'mb-4', category: 'berat', name: 'Nasi pecel + telur dadar', price: 8000, favorite: false, icon: '🍳' },
+                { id: 'mb-5', category: 'berat', name: 'Pecel', price: 2500, favorite: false, icon: '🥬' },
+                { id: 'mb-6', category: 'berat', name: 'Pecel puli', price: 3000, favorite: true, icon: '🥗' },
+                { id: 'mb-7', category: 'berat', name: 'Bakmi', price: 2500, favorite: false, icon: '🍜' },
+                { id: 'mb-8', category: 'berat', name: 'Indomie kuah', price: 6000, favorite: false, icon: '🍲' },
+                { id: 'mb-9', category: 'berat', name: 'Indomie kuah plus telur', price: 8000, favorite: false, icon: '🍜' },
+                { id: 'mb-10', category: 'berat', name: 'Indomie goreng', price: 6000, favorite: false, icon: '🍝' },
+                { id: 'mb-11', category: 'berat', name: 'Indomie goreng plus telur', price: 8000, favorite: false, icon: '🍳' },
+
+                // Makanan Pendamping (7)
+                { id: 'mp-1', category: 'pendamping', name: 'Sate telur puyuh', price: 3000, favorite: false, icon: '🍡' },
+                { id: 'mp-2', category: 'pendamping', name: 'Sate usus/ati ampela', price: 2000, favorite: false, icon: '🍢' },
+                { id: 'mp-3', category: 'pendamping', name: 'Gorengan 3pcs', price: 2000, favorite: true, icon: '🥟' },
+                { id: 'mp-4', category: 'pendamping', name: 'Tahu bacem', price: 1000, favorite: false, icon: '🟫' },
+                { id: 'mp-5', category: 'pendamping', name: 'Ceker balado', price: 2000, favorite: false, icon: '🌶️' },
+                { id: 'mp-6', category: 'pendamping', name: 'Sayap balado', price: 5000, favorite: false, icon: '🍗' },
+                { id: 'mp-7', category: 'pendamping', name: 'Kepala balado', price: 4000, favorite: false, icon: '🔥' },
+
+                // Minuman (15)
+                { id: 'mn-1', category: 'minuman', name: 'Kopi kapal api spesial mix', price: 4000, favorite: false, icon: '☕' },
+                { id: 'mn-2', category: 'minuman', name: 'Kopi hitam pait', price: 3000, favorite: false, icon: '☕' },
+                { id: 'mn-3', category: 'minuman', name: 'Kopi abc plus gula', price: 3000, favorite: false, icon: '☕' },
+                { id: 'mn-4', category: 'minuman', name: 'Kopi abc susu', price: 4000, favorite: false, icon: '🥛' },
+                { id: 'mn-5', category: 'minuman', name: 'Good day', price: 4000, favorite: false, icon: '☕' },
+                { id: 'mn-6', category: 'minuman', name: 'Es good day', price: 5000, favorite: false, icon: '🧋' },
+                { id: 'mn-7', category: 'minuman', name: 'Good day cappucino', price: 5000, favorite: false, icon: '☕' },
+                { id: 'mn-8', category: 'minuman', name: 'Chocolatos', price: 5000, favorite: false, icon: '🍫' },
+                { id: 'mn-9', category: 'minuman', name: 'Drink beng2', price: 5000, favorite: false, icon: '🍫' },
+                { id: 'mn-10', category: 'minuman', name: 'Pop ice', price: 5000, favorite: false, icon: '🍧' },
+                { id: 'mn-11', category: 'minuman', name: 'Teh panas', price: 3000, favorite: false, icon: '🍵' },
+                { id: 'mn-12', category: 'minuman', name: 'Es teh', price: 4000, favorite: false, icon: '🧊' },
+                { id: 'mn-13', category: 'minuman', name: 'Jeruk panas', price: 3000, favorite: false, icon: '🍊' },
+                { id: 'mn-14', category: 'minuman', name: 'Es jeruk', price: 4000, favorite: false, icon: '🍹' },
+                { id: 'mn-15', category: 'minuman', name: 'Es lemon tea', price: 5000, favorite: false, icon: '🍋' }
+            ];
+
+            // =====================================================================
+            // 3. STATE APLIKASI
+            // =====================================================================
+            const cart = {}; // { menuId: qty }
+            let customItems = []; // [{ id, name, price, qty }]
+            let activeFilter = 'all';
+            let searchQuery = '';
+            let paymentMethod = 'tunai';
+            let activePage = 'kasir';
+            let rekapanPeriod = 'today';
+            let toastTimer = null;
+            let resetConfirmArmed = false;
+            let resetConfirmTimer = null;
+
+            // =====================================================================
+            // 4. HELPER UTILITIES
+            // =====================================================================
+            function getTodayStr() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            function formatRupiah(num) {
+                const n = Number(num || 0);
+                const prefix = n < 0 ? '-Rp ' : 'Rp ';
+                return prefix + Math.abs(n).toLocaleString('id-ID');
+            }
+
+            function showToast(message, isError = false) {
+                const box = document.getElementById('toast-box');
+                const icon = document.getElementById('toast-icon');
+                const msg = document.getElementById('toast-message');
+                if (!box || !icon || !msg) return;
+
+                icon.textContent = isError ? '⚠️' : '✅';
+                msg.textContent = message;
+                box.classList.remove('hidden');
+
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('hidden');
+                }, 2500);
+            }
+
+            function copyToClipboard(text, successMsg) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.top = '-9999px';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+
+                try {
+                    const ok = document.execCommand('copy');
+                    if (ok) {
+                        showToast(successMsg);
+                    } else {
+                        showToast('Gagal menyalin teks.', true);
+                    }
+                } catch (e) {
+                    showToast('Gagal menyalin teks.', true);
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            }
+
+            // =====================================================================
+            // 5. RENDER MENU & INTERAKSI KERANJANG
+            // =====================================================================
+            function renderCardControls(itemId, qty) {
+                if (qty === 0) {
+                    return `
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); window.updateCart('${itemId}', 1)"
+                            class="w-10 h-10 rounded-xl bg-[#FFF5E0] hover:bg-amberBrand text-espresso border border-amberBrand/50 font-extrabold text-base flex items-center justify-center active:scale-90 transition-all cursor-pointer"
+                            aria-label="Tambah 1"
+                        >
+                            +
+                        </button>
+                    `;
+                }
+
+                return `
+                    <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-amberBrand shadow-sm" onclick="event.stopPropagation()">
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); window.updateCart('${itemId}', -1)"
+                            class="w-9 h-9 rounded-lg bg-[#FFF5E0] text-espresso font-extrabold text-sm flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                            aria-label="Kurangi 1"
+                        >
+                            −
+                        </button>
+                        <span class="min-w-[22px] text-center font-extrabold text-sm text-espresso">${qty}</span>
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); window.updateCart('${itemId}', 1)"
+                            class="w-9 h-9 rounded-lg bg-amberBrand text-espresso font-extrabold text-sm flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                            aria-label="Tambah 1"
+                        >
+                            +
+                        </button>
+                    </div>
+                `;
+            }
+
+            function createMenuCardHTML(item) {
+                const qty = cart[item.id] || 0;
+                const isSelected = qty > 0;
+
+                return `
+                    <article
+                        onclick="window.updateCart('${item.id}', 1)"
+                        class="menu-card cursor-pointer select-none rounded-2xl p-3 border transition-all duration-150 active:scale-[0.99] flex items-center justify-between gap-2.5 ${isSelected ? 'bg-[#FFF5E0] border-amberBrand ring-2 ring-amberBrand/45 shadow-warm' : 'bg-white border-amberBrand/25 shadow-soft'}"
+                        data-id="${item.id}"
+                        data-category="${item.category}"
+                        data-search="${item.name.toLowerCase()}"
+                    >
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="relative w-11 h-11 rounded-xl ${isSelected ? 'bg-amberBrand/30 border-amberBrand' : 'bg-[#FFF5E0] border-amberBrand/25'} border flex items-center justify-center text-xl shrink-0">
+                                ${item.icon}
+                                <span
+                                    id="badge-${item.id}"
+                                    class="${isSelected ? 'flex' : 'hidden'} absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-espresso text-amberBrand text-[10px] font-extrabold items-center justify-center shadow"
+                                >${qty}</span>
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <h3 class="font-bold text-[13.5px] text-espresso leading-snug">${item.name}</h3>
+                                    ${item.favorite ? `
+                                        <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amberBrand text-espresso text-[9px] font-extrabold uppercase shrink-0">
+                                            ★ Favorit
+                                        </span>
+                                    ` : ''}
+                                </div>
+                                <span class="block font-extrabold text-[14px] text-coffee mt-0.5">${formatRupiah(item.price)}</span>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0" id="ctrl-${item.id}">
+                            ${renderCardControls(item.id, qty)}
+                        </div>
+                    </article>
+                `;
+            }
+
+            function renderAllMenus() {
+                const gBerat = document.getElementById('grid-berat');
+                const gPendamping = document.getElementById('grid-pendamping');
+                const gMinuman = document.getElementById('grid-minuman');
+
+                if (gBerat) gBerat.innerHTML = MENU_DATA.filter(i => i.category === 'berat').map(createMenuCardHTML).join('');
+                if (gPendamping) gPendamping.innerHTML = MENU_DATA.filter(i => i.category === 'pendamping').map(createMenuCardHTML).join('');
+                if (gMinuman) gMinuman.innerHTML = MENU_DATA.filter(i => i.category === 'minuman').map(createMenuCardHTML).join('');
+            }
+
+            window.updateCart = function (itemId, delta) {
+                const current = cart[itemId] || 0;
+                const next = Math.max(0, current + delta);
+
+                if (next === 0) {
+                    delete cart[itemId];
+                } else {
+                    cart[itemId] = next;
+                }
+
+                const ctrlEl = document.getElementById(`ctrl-${itemId}`);
+                if (ctrlEl) ctrlEl.innerHTML = renderCardControls(itemId, next);
+
+                const badgeEl = document.getElementById(`badge-${itemId}`);
+                if (badgeEl) {
+                    badgeEl.textContent = next;
+                    badgeEl.classList.toggle('hidden', next === 0);
+                    badgeEl.classList.toggle('flex', next > 0);
+                }
+
+                const cardEl = document.querySelector(`.menu-card[data-id="${itemId}"]`);
+                if (cardEl) {
+                    if (next > 0) {
+                        cardEl.classList.add('bg-[#FFF5E0]', 'border-amberBrand', 'ring-2', 'ring-amberBrand/45', 'shadow-warm');
+                        cardEl.classList.remove('bg-white', 'border-amberBrand/25', 'shadow-soft');
+                    } else {
+                        cardEl.classList.remove('bg-[#FFF5E0]', 'border-amberBrand', 'ring-2', 'ring-amberBrand/45', 'shadow-warm');
+                        cardEl.classList.add('bg-white', 'border-amberBrand/25', 'shadow-soft');
+                    }
+                }
+
+                updateSummaryUI();
+            };
+
+            // =====================================================================
+            // 6. ITEM TAMBAHAN / CUSTOM
+            // =====================================================================
+            window.addCustomItem = function () {
+                const nameInput = document.getElementById('custom-name');
+                const priceInput = document.getElementById('custom-price');
+                if (!priceInput) return;
+
+                const priceVal = parseInt(priceInput.value, 10);
+                if (isNaN(priceVal) || priceVal <= 0) {
+                    showToast('Masukkan harga item yang valid!', true);
+                    priceInput.focus();
+                    return;
+                }
+
+                const nameVal = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Item Tambahan';
+                customItems.push({
+                    id: 'custom-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                    name: nameVal,
+                    price: priceVal,
+                    qty: 1
+                });
+
+                if (nameInput) nameInput.value = '';
+                priceInput.value = '';
+                renderCustomItemsList();
+                updateSummaryUI();
+                showToast(`"${nameVal}" ditambahkan.`);
+            };
+
+            window.updateCustomItem = function (customId, delta) {
+                const idx = customItems.findIndex(c => c.id === customId);
+                if (idx === -1) return;
+                customItems[idx].qty += delta;
+                if (customItems[idx].qty <= 0) {
+                    customItems.splice(idx, 1);
+                }
+                renderCustomItemsList();
+                updateSummaryUI();
+            };
+
+            function renderCustomItemsList() {
+                const container = document.getElementById('custom-items-list');
+                if (!container) return;
+
+                if (customItems.length === 0) {
+                    container.classList.add('hidden');
+                    container.innerHTML = '';
+                    return;
+                }
+
+                container.classList.remove('hidden');
+                container.innerHTML = customItems.map(item => `
+                    <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-amberBrand/45">
+                        <div class="min-w-0 flex-1">
+                            <span class="block font-bold text-xs text-espresso truncate">${item.name}</span>
+                            <span class="block text-[11px] font-semibold text-coffeeLight">${formatRupiah(item.price)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-[#FFF5E0] p-0.5 rounded-lg border border-amberBrand/45 shrink-0">
+                            <button type="button" onclick="window.updateCustomItem('${item.id}', -1)" class="w-7 h-7 rounded-md bg-white text-espresso font-bold text-xs flex items-center justify-center active:scale-90 cursor-pointer">
+                                −
+                            </button>
+                            <span class="min-w-[18px] text-center font-extrabold text-xs text-espresso">${item.qty}</span>
+                            <button type="button" onclick="window.updateCustomItem('${item.id}', 1)" class="w-7 h-7 rounded-md bg-amberBrand text-espresso font-bold text-xs flex items-center justify-center active:scale-90 cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function getOrderSummary() {
+                const items = [];
+                let totalQty = 0;
+                let totalPrice = 0;
+
+                Object.keys(cart).forEach((id) => {
+                    const qty = cart[id];
+                    const menu = MENU_DATA.find(m => m.id === id);
+                    if (menu && qty > 0) {
+                        const subtotal = menu.price * qty;
+                        items.push({ id: menu.id, name: menu.name, price: menu.price, qty, subtotal });
+                        totalQty += qty;
+                        totalPrice += subtotal;
+                    }
+                });
+
+                customItems.forEach((c) => {
+                    const subtotal = c.price * c.qty;
+                    items.push({ id: c.id, name: c.name, price: c.price, qty: c.qty, subtotal });
+                    totalQty += c.qty;
+                    totalPrice += subtotal;
+                });
+
+                return { items, totalQty, totalPrice };
+            }
+
+            function updateSummaryUI() {
+                const { totalQty, totalPrice } = getOrderSummary();
+                const barQty = document.getElementById('bar-total-qty');
+                const barPrice = document.getElementById('bar-total-price');
+                const floatingBar = document.getElementById('floating-bar');
+
+                if (barQty) barQty.textContent = totalQty;
+                if (barPrice) barPrice.textContent = formatRupiah(totalPrice);
+
+                if (floatingBar) {
+                    if (totalQty > 0 && activePage === 'kasir') {
+                        floatingBar.classList.remove('hidden');
+                    } else {
+                        floatingBar.classList.add('hidden');
+                    }
+                }
+            }
+
+            window.resetOrder = function () {
+                Object.keys(cart).forEach((id) => {
+                    delete cart[id];
+                    const ctrlEl = document.getElementById(`ctrl-${id}`);
+                    if (ctrlEl) ctrlEl.innerHTML = renderCardControls(id, 0);
+                    const badgeEl = document.getElementById(`badge-${id}`);
+                    if (badgeEl) {
+                        badgeEl.classList.add('hidden');
+                        badgeEl.classList.remove('flex');
+                    }
+                    const cardEl = document.querySelector(`.menu-card[data-id="${id}"]`);
+                    if (cardEl) {
+                        cardEl.classList.remove('bg-[#FFF5E0]', 'border-amberBrand', 'ring-2', 'ring-amberBrand/45', 'shadow-warm');
+                        cardEl.classList.add('bg-white', 'border-amberBrand/25', 'shadow-soft');
+                    }
+                });
+                customItems = [];
+                renderCustomItemsList();
+                updateSummaryUI();
+                showToast('Keranjang dikosongkan.');
+            };
+
+            // =====================================================================
+            // 7. PENCARIAN & FILTER KATEGORI
+            // =====================================================================
+            function applyFilters() {
+                const cards = document.querySelectorAll('.menu-card');
+                const sections = document.querySelectorAll('.menu-section');
+                let visibleCount = 0;
+
+                cards.forEach((card) => {
+                    const cat = card.dataset.category;
+                    const text = card.dataset.search || '';
+                    const matchCat = activeFilter === 'all' || activeFilter === cat;
+                    const matchSearch = searchQuery === '' || text.includes(searchQuery);
+
+                    if (matchCat && matchSearch) {
+                        card.classList.remove('hidden');
+                        visibleCount++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                sections.forEach((sec) => {
+                    const visibleInSec = sec.querySelectorAll('.menu-card:not(.hidden)').length;
+                    sec.classList.toggle('hidden', visibleInSec === 0);
+                });
+
+                const emptyState = document.getElementById('empty-search-state');
+                if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+            }
+
+            window.setCategoryFilter = function (filter) {
+                activeFilter = filter;
+                document.querySelectorAll('.filter-btn').forEach((btn) => {
+                    if (btn.dataset.filter === filter) {
+                        btn.className = 'filter-btn cursor-pointer min-h-[38px] px-3.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all bg-espresso text-amberBrand shadow-sm shrink-0';
+                    } else {
+                        btn.className = 'filter-btn cursor-pointer min-h-[38px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-[#FFF5E0] text-coffee border border-amberBrand/35 shrink-0';
+                    }
+                });
+                applyFilters();
+            };
+
+            window.resetSearchAndFilter = function () {
+                const searchInput = document.getElementById('menu-search');
+                const clearBtn = document.getElementById('clear-search');
+                if (searchInput) searchInput.value = '';
+                searchQuery = '';
+                if (clearBtn) {
+                    clearBtn.classList.add('hidden');
+                    clearBtn.classList.remove('flex');
+                }
+                window.setCategoryFilter('all');
+            };
+
+            // =====================================================================
+            // 8. BOTTOM SHEET PEMBAYARAN & KALKULATOR KEMBALIAN
+            // =====================================================================
+            window.openPaySheet = function () {
+                const { items, totalQty, totalPrice } = getOrderSummary();
+                if (totalQty === 0) return;
+
+                const cashInput = document.getElementById('cash-received-input');
+                if (cashInput) cashInput.value = '';
+                window.setPaymentMethod('tunai');
+
+                const countLabel = document.getElementById('pay-item-count-label');
+                const totalDisplay = document.getElementById('pay-total-display');
+                const itemsList = document.getElementById('pay-items-list');
+
+                if (countLabel) countLabel.textContent = `${totalQty} item`;
+                if (totalDisplay) totalDisplay.textContent = formatRupiah(totalPrice);
+                if (itemsList) {
+                    itemsList.innerHTML = items.map(item => `
+                        <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-white border border-amberBrand/25 text-xs">
+                            <div class="min-w-0 flex-1">
+                                <span class="font-bold text-espresso block truncate">${item.name}</span>
+                                <span class="text-[11px] text-coffeeLight">${item.qty} x ${formatRupiah(item.price)}</span>
+                            </div>
+                            <span class="font-extrabold text-coffee whitespace-nowrap">${formatRupiah(item.subtotal)}</span>
+                        </div>
+                    `).join('');
+                }
+
+                updateChangeCalculation();
+
+                const overlay = document.getElementById('pay-sheet-overlay');
+                if (overlay) overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            };
+
+            window.closePaySheet = function () {
+                const overlay = document.getElementById('pay-sheet-overlay');
+                if (overlay) overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            };
+
+            window.setPaymentMethod = function (method) {
+                paymentMethod = method;
+                const btnTunai = document.getElementById('method-tunai');
+                const btnQris = document.getElementById('method-qris');
+                const secTunai = document.getElementById('tunai-section');
+                const secQris = document.getElementById('qris-section');
+
+                if (method === 'tunai') {
+                    if (btnTunai) btnTunai.className = 'cursor-pointer min-h-[44px] rounded-xl border-2 border-amberBrand bg-amberBrand/25 text-espresso font-extrabold text-xs flex items-center justify-center gap-2 transition-all';
+                    if (btnQris) btnQris.className = 'cursor-pointer min-h-[44px] rounded-xl border border-amberBrand/35 bg-white text-coffee font-bold text-xs flex items-center justify-center gap-2 transition-all';
+                    if (secTunai) secTunai.classList.remove('hidden');
+                    if (secQris) secQris.classList.add('hidden');
+                } else {
+                    if (btnQris) btnQris.className = 'cursor-pointer min-h-[44px] rounded-xl border-2 border-amberBrand bg-amberBrand/25 text-espresso font-extrabold text-xs flex items-center justify-center gap-2 transition-all';
+                    if (btnTunai) btnTunai.className = 'cursor-pointer min-h-[44px] rounded-xl border border-amberBrand/35 bg-white text-coffee font-bold text-xs flex items-center justify-center gap-2 transition-all';
+                    if (secQris) secQris.classList.remove('hidden');
+                    if (secTunai) secTunai.classList.add('hidden');
+                }
+            };
+
+            window.setQuickCash = function (val) {
+                const { totalPrice } = getOrderSummary();
+                const cashInput = document.getElementById('cash-received-input');
+                if (!cashInput) return;
+                cashInput.value = val === 'exact' ? totalPrice : val;
+                updateChangeCalculation();
+            };
+
+            function updateChangeCalculation() {
+                const { totalPrice } = getOrderSummary();
+                const cashInput = document.getElementById('cash-received-input');
+                const cashVal = cashInput ? (parseInt(cashInput.value, 10) || 0) : 0;
+
+                const box = document.getElementById('change-status-box');
+                const label = document.getElementById('change-status-label');
+                const valEl = document.getElementById('change-status-value');
+                if (!box || !label || !valEl) return;
+
+                if (cashVal === 0) {
+                    box.className = 'p-3 rounded-xl bg-[#FFF5E0] border border-amberBrand/35 flex items-center justify-between';
+                    label.className = 'text-xs font-bold text-coffeeLight';
+                    label.textContent = 'Kembalian';
+                    valEl.className = 'font-extrabold text-base text-espresso';
+                    valEl.textContent = 'Rp 0';
+                    return;
+                }
+
+                const diff = cashVal - totalPrice;
+                if (diff < 0) {
+                    box.className = 'p-3 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between';
+                    label.className = 'text-xs font-bold text-red-700';
+                    label.textContent = 'Kurang';
+                    valEl.className = 'font-extrabold text-base text-red-700';
+                    valEl.textContent = formatRupiah(Math.abs(diff));
+                } else {
+                    box.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between';
+                    label.className = 'text-xs font-bold text-emerald-700';
+                    label.textContent = 'Kembalian';
+                    valEl.className = 'font-extrabold text-base text-emerald-700';
+                    valEl.textContent = formatRupiah(diff);
+                }
+            }
+
+            function formatReceiptText(txData) {
+                const lines = [];
+                lines.push('*KEDAI SORE; SOR TALOK*');
+                lines.push('_Kedai Sore Weddang Organizer_');
+                lines.push(`Tanggal: ${txData.dateLabel} • ${txData.time} WIB`);
+                lines.push('------------------------');
+                txData.items.forEach((item, idx) => {
+                    lines.push(`${idx + 1}. ${item.name} x${item.qty} = ${formatRupiah(item.subtotal)}`);
+                });
+                lines.push('------------------------');
+                lines.push(`*TOTAL: ${formatRupiah(txData.total)}*`);
+                lines.push(`Metode: ${txData.method === 'tunai' ? 'Tunai' : 'QRIS'}`);
+                if (txData.method === 'tunai' && txData.cashReceived >= txData.total) {
+                    lines.push(`Bayar: ${formatRupiah(txData.cashReceived)}`);
+                    lines.push(`Kembalian: ${formatRupiah(txData.cashReceived - txData.total)}`);
+                }
+                lines.push('------------------------');
+                lines.push('Terima kasih telah mampir! 🙏');
+                return lines.join('\n');
+            }
+
+            window.copyCurrentReceipt = function () {
+                const { items, totalPrice } = getOrderSummary();
+                if (items.length === 0) return;
+
+                const now = new Date();
+                const cashInput = document.getElementById('cash-received-input');
+                const cashVal = cashInput ? (parseInt(cashInput.value, 10) || 0) : 0;
+
+                const text = formatReceiptText({
+                    dateLabel: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+                    time: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                    items,
+                    total: totalPrice,
+                    method: paymentMethod,
+                    cashReceived: cashVal
+                });
+                copyToClipboard(text, 'Struk WA berhasil disalin!');
+            };
+
+            window.saveTransaction = function () {
+                const { items, totalQty, totalPrice } = getOrderSummary();
+                if (totalQty === 0) return;
+
+                const cashInput = document.getElementById('cash-received-input');
+                const cashVal = cashInput ? (parseInt(cashInput.value, 10) || 0) : 0;
+
+                if (paymentMethod === 'tunai' && cashVal > 0 && cashVal < totalPrice) {
+                    showToast('Nominal uang bayar masih kurang!', true);
+                    return;
+                }
+
+                const now = new Date();
+                const tx = {
+                    id: 'tx-' + Date.now(),
+                    date: getTodayStr(),
+                    dateLabel: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+                    time: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                    items,
+                    totalQty,
+                    total: totalPrice,
+                    method: paymentMethod,
+                    cashReceived: paymentMethod === 'tunai' ? (cashVal || totalPrice) : totalPrice
+                };
+
+                const allTx = safeGetStorage(STORAGE_KEYS.TX, []);
+                allTx.unshift(tx);
+                safeSetStorage(STORAGE_KEYS.TX, allTx);
+
+                window.closePaySheet();
+                // Kosongkan keranjang tanpa toast ganda
+                Object.keys(cart).forEach((id) => {
+                    delete cart[id];
+                    const ctrlEl = document.getElementById(`ctrl-${id}`);
+                    if (ctrlEl) ctrlEl.innerHTML = renderCardControls(id, 0);
+                    const badgeEl = document.getElementById(`badge-${id}`);
+                    if (badgeEl) {
+                        badgeEl.classList.add('hidden');
+                        badgeEl.classList.remove('flex');
+                    }
+                    const cardEl = document.querySelector(`.menu-card[data-id="${id}"]`);
+                    if (cardEl) {
+                        cardEl.classList.remove('bg-[#FFF5E0]', 'border-amberBrand', 'ring-2', 'ring-amberBrand/45', 'shadow-warm');
+                        cardEl.classList.add('bg-white', 'border-amberBrand/25', 'shadow-soft');
+                    }
+                });
+                customItems = [];
+                renderCustomItemsList();
+                updateSummaryUI();
+                updateTxBadges();
+                showToast('Transaksi berhasil disimpan!');
+            };
+
+            // =====================================================================
+            // 9. NAVIGASI 2 HALAMAN (KASIR <-> REKAPAN)
+            // =====================================================================
+            window.switchTab = function (page) {
+                activePage = page;
+                const pageKasir = document.getElementById('page-kasir');
+                const pageRekapan = document.getElementById('page-rekapan');
+                const navKasir = document.getElementById('nav-kasir');
+                const navRekapan = document.getElementById('nav-rekapan');
+
+                if (page === 'kasir') {
+                    if (pageKasir) pageKasir.classList.remove('hidden');
+                    if (pageRekapan) pageRekapan.classList.add('hidden');
+
+                    if (navKasir) navKasir.className = 'cursor-pointer min-h-[48px] rounded-2xl bg-espresso text-amberBrand font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition-all';
+                    if (navRekapan) navRekapan.className = 'cursor-pointer min-h-[48px] rounded-2xl bg-[#FFF5E0] text-coffee border border-amberBrand/35 font-bold text-xs flex items-center justify-center gap-2 transition-all';
+                } else {
+                    if (pageKasir) pageKasir.classList.add('hidden');
+                    if (pageRekapan) pageRekapan.classList.remove('hidden');
+
+                    if (navRekapan) navRekapan.className = 'cursor-pointer min-h-[48px] rounded-2xl bg-espresso text-amberBrand font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition-all';
+                    if (navKasir) navKasir.className = 'cursor-pointer min-h-[48px] rounded-2xl bg-[#FFF5E0] text-coffee border border-amberBrand/35 font-bold text-xs flex items-center justify-center gap-2 transition-all';
+
+                    renderRekapan();
+                }
+
+                updateSummaryUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // =====================================================================
+            // 10. HALAMAN REKAPAN (PERIODE, OMSET, MODAL, TOP MENU, RIWAYAT)
+            // =====================================================================
+            function updateTxBadges() {
+                const today = getTodayStr();
+                const allTx = safeGetStorage(STORAGE_KEYS.TX, []);
+                const todayCount = allTx.filter(t => t.date === today).length;
+
+                const headerCount = document.getElementById('header-tx-count');
+                const navBadge = document.getElementById('nav-tx-badge');
+                if (headerCount) headerCount.textContent = `${todayCount} Trx`;
+                if (navBadge) navBadge.textContent = todayCount;
+            }
+
+            window.setRekapanPeriod = function (period) {
+                rekapanPeriod = period;
+                document.querySelectorAll('.period-btn').forEach((btn) => {
+                    if (btn.dataset.period === period) {
+                        btn.className = 'period-btn cursor-pointer min-h-[34px] px-3 rounded-lg text-[11px] font-extrabold bg-espresso text-amberBrand transition-all';
+                    } else {
+                        btn.className = 'period-btn cursor-pointer min-h-[34px] px-3 rounded-lg text-[11px] font-semibold text-coffee hover:bg-[#FFF5E0] transition-all';
+                    }
+                });
+                renderRekapan();
+            };
+
+            window.saveTargetOmzet = function () {
+                const input = document.getElementById('target-omzet-input');
+                if (!input) return;
+                const val = Math.max(0, parseInt(input.value, 10) || 0);
+                safeSetStorage(STORAGE_KEYS.TARGET, val);
+                renderRekapan();
+                showToast('Target omset disimpan!');
+            };
+
+            window.addModalExpense = function () {
+                const noteInput = document.getElementById('modal-note');
+                const amountInput = document.getElementById('modal-amount');
+                if (!amountInput) return;
+
+                const amount = parseInt(amountInput.value, 10);
+                if (isNaN(amount) || amount <= 0) {
+                    showToast('Masukkan nominal modal yang valid!', true);
+                    amountInput.focus();
+                    return;
+                }
+
+                const note = (noteInput && noteInput.value.trim()) ? noteInput.value.trim() : 'Belanja Harian';
+                const now = new Date();
+                const modalItem = {
+                    id: 'mod-' + Date.now(),
+                    date: getTodayStr(),
+                    dateLabel: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }),
+                    time: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                    note,
+                    amount
+                };
+
+                const allModal = safeGetStorage(STORAGE_KEYS.MODAL, []);
+                allModal.unshift(modalItem);
+                safeSetStorage(STORAGE_KEYS.MODAL, allModal);
+
+                if (noteInput) noteInput.value = '';
+                amountInput.value = '';
+                renderRekapan();
+                showToast('Pengeluaran modal dicatat.');
+            };
+
+            window.deleteModalExpense = function (modalId) {
+                const allModal = safeGetStorage(STORAGE_KEYS.MODAL, []);
+                const updated = allModal.filter(m => m.id !== modalId);
+                safeSetStorage(STORAGE_KEYS.MODAL, updated);
+                renderRekapan();
+                showToast('Item modal dihapus.');
+            };
+
+            window.copyTxReceipt = function (txId) {
+                const allTx = safeGetStorage(STORAGE_KEYS.TX, []);
+                const tx = allTx.find(t => t.id === txId);
+                if (!tx) return;
+                copyToClipboard(formatReceiptText(tx), 'Struk transaksi disalin!');
+            };
+
+            window.deleteTransaction = function (txId) {
+                const allTx = safeGetStorage(STORAGE_KEYS.TX, []);
+                const updated = allTx.filter(t => t.id !== txId);
+                safeSetStorage(STORAGE_KEYS.TX, updated);
+                updateTxBadges();
+                renderRekapan();
+                showToast('Transaksi dihapus.');
+            };
+
+            // Konfirmasi 2 klik aman tanpa window.confirm()
+            window.handleResetAllClick = function () {
+                const btn = document.getElementById('reset-all-btn');
+                if (!btn) return;
+
+                if (!resetConfirmArmed) {
+                    resetConfirmArmed = true;
+                    btn.textContent = '⚠️ Klik Lagi untuk Hapus!';
+                    btn.className = 'min-h-[34px] px-3 rounded-xl bg-red-600 text-white text-[11px] font-extrabold shadow active:scale-95 transition-all cursor-pointer';
+
+                    if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+                    resetConfirmTimer = setTimeout(() => {
+                        resetConfirmArmed = false;
+                        btn.textContent = '🗑️ Reset Semua Data';
+                        btn.className = 'min-h-[34px] px-3 rounded-xl bg-red-50 border border-red-200 text-[11px] font-bold text-red-700 hover:bg-red-100 active:scale-95 transition-all cursor-pointer';
+                    }, 4000);
+                } else {
+                    resetConfirmArmed = false;
+                    if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+                    safeRemoveStorage(STORAGE_KEYS.TX);
+                    safeRemoveStorage(STORAGE_KEYS.MODAL);
+                    safeRemoveStorage(STORAGE_KEYS.TARGET);
+
+                    btn.textContent = '🗑️ Reset Semua Data';
+                    btn.className = 'min-h-[34px] px-3 rounded-xl bg-red-50 border border-red-200 text-[11px] font-bold text-red-700 hover:bg-red-100 active:scale-95 transition-all cursor-pointer';
+
+                    updateTxBadges();
+                    renderRekapan();
+                    showToast('Semua data rekapan telah direset.');
+                }
+            };
+
+            function getFilteredRekapanData() {
+                const today = getTodayStr();
+                const allTx = safeGetStorage(STORAGE_KEYS.TX, []);
+                const allModal = safeGetStorage(STORAGE_KEYS.MODAL, []);
+
+                const txList = rekapanPeriod === 'today' ? allTx.filter(t => t.date === today) : allTx;
+                const modalList = rekapanPeriod === 'today' ? allModal.filter(m => m.date === today) : allModal;
+                return { txList, modalList };
+            }
+
+            function renderRekapan() {
+                const { txList, modalList } = getFilteredRekapanData();
+
+                // Label Tanggal / Periode
+                const dateLabel = document.getElementById('rekapan-date-label');
+                if (dateLabel) {
+                    dateLabel.textContent = rekapanPeriod === 'today'
+                        ? new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+                        : 'Seluruh Riwayat Tersimpan';
+                }
+
+                // Hitung Keuangan
+                let totalOmzet = 0;
+                let totalTunai = 0;
+                let totalQris = 0;
+                txList.forEach((tx) => {
+                    totalOmzet += tx.total;
+                    if (tx.method === 'qris') totalQris += tx.total;
+                    else totalTunai += tx.total;
+                });
+
+                const totalModal = modalList.reduce((acc, m) => acc + (m.amount || 0), 0);
+                const laba = totalOmzet - totalModal;
+
+                const elOmzet = document.getElementById('rek-total-omzet');
+                const elTx = document.getElementById('rek-total-tx');
+                const elTunai = document.getElementById('rek-tunai-total');
+                const elQris = document.getElementById('rek-qris-total');
+                const elModal = document.getElementById('rek-total-modal');
+                const elLaba = document.getElementById('rek-total-laba');
+                const elLabaBox = document.getElementById('rek-laba-box');
+
+                if (elOmzet) elOmzet.textContent = formatRupiah(totalOmzet);
+                if (elTx) elTx.textContent = txList.length;
+                if (elTunai) elTunai.textContent = formatRupiah(totalTunai);
+                if (elQris) elQris.textContent = formatRupiah(totalQris);
+                if (elModal) elModal.textContent = formatRupiah(totalModal);
+                if (elLaba) {
+                    elLaba.textContent = formatRupiah(laba);
+                    elLaba.className = laba >= 0 ? 'font-extrabold text-sm text-emerald-300' : 'font-extrabold text-sm text-red-300';
+                }
+                if (elLabaBox) {
+                    elLabaBox.className = laba >= 0
+                        ? 'bg-emerald-500/20 border border-emerald-400/35 rounded-xl p-2.5'
+                        : 'bg-red-500/20 border border-red-400/35 rounded-xl p-2.5';
+                }
+
+                // Target Omset & Progress Bar
+                const targetVal = Number(safeGetStorage(STORAGE_KEYS.TARGET, 0)) || 0;
+                const targetInput = document.getElementById('target-omzet-input');
+                const pctLabel = document.getElementById('target-percent-label');
+                const progBar = document.getElementById('target-progress-bar');
+                const statusText = document.getElementById('target-status-text');
+
+                if (targetInput && document.activeElement !== targetInput) {
+                    targetInput.value = targetVal > 0 ? targetVal : '';
+                }
+
+                if (targetVal > 0) {
+                    const pct = Math.min(100, Math.round((totalOmzet / targetVal) * 100));
+                    if (pctLabel) pctLabel.textContent = `${pct}%`;
+                    if (progBar) progBar.style.width = `${pct}%`;
+                    if (statusText) {
+                        const sisa = targetVal - totalOmzet;
+                        statusText.textContent = sisa <= 0
+                            ? `🎉 Target tercapai! Surplus ${formatRupiah(Math.abs(sisa))}.`
+                            : `Kurang ${formatRupiah(sisa)} lagi dari target ${formatRupiah(targetVal)}.`;
+                    }
+                } else {
+                    if (pctLabel) pctLabel.textContent = '0%';
+                    if (progBar) progBar.style.width = '0%';
+                    if (statusText) statusText.textContent = 'Isi target omset untuk memantau pencapaian.';
+                }
+
+                // Daftar Modal
+                const modalListEl = document.getElementById('modal-list');
+                if (modalListEl) {
+                    if (modalList.length === 0) {
+                        modalListEl.innerHTML = `<p class="text-[11px] text-coffeeLight italic text-center py-2">Belum ada catatan modal pada periode ini.</p>`;
+                    } else {
+                        modalListEl.innerHTML = modalList.map(m => `
+                            <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-amberBrand/35 text-xs">
+                                <div class="min-w-0 flex-1">
+                                    <span class="block font-bold text-espresso truncate">${m.note}</span>
+                                    <span class="text-[10px] text-coffeeLight">${m.dateLabel} • ${m.time} WIB</span>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-extrabold text-coffee">${formatRupiah(m.amount)}</span>
+                                    <button type="button" onclick="window.deleteModalExpense('${m.id}')" class="w-7 h-7 rounded-lg bg-red-50 text-red-600 font-bold text-xs flex items-center justify-center active:scale-90 cursor-pointer" aria-label="Hapus modal">
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+
+                // Top Menu (Menu Terbanyak Dibeli)
+                const menuStats = {};
+                txList.forEach((tx) => {
+                    (tx.items || []).forEach((item) => {
+                        if (!menuStats[item.name]) {
+                            menuStats[item.name] = { name: item.name, qty: 0, revenue: 0 };
+                        }
+                        menuStats[item.name].qty += item.qty;
+                        menuStats[item.name].revenue += item.subtotal;
+                    });
+                });
+
+                const sortedTop = Object.values(menuStats).sort((a, b) => b.qty - a.qty || b.revenue - a.revenue);
+                const topMenuEl = document.getElementById('top-menu-list');
+                if (topMenuEl) {
+                    if (sortedTop.length === 0) {
+                        topMenuEl.innerHTML = `<p class="text-xs text-coffeeLight italic text-center py-3">Belum ada data penjualan menu.</p>`;
+                    } else {
+                        const maxQty = sortedTop[0].qty || 1;
+                        const medals = ['🥇', '🥈', '🥉'];
+                        topMenuEl.innerHTML = sortedTop.slice(0, 10).map((m, idx) => {
+                            const barWidth = Math.max(8, Math.round((m.qty / maxQty) * 100));
+                            const rankBadge = idx < 3
+                                ? `<span class="text-base leading-none">${medals[idx]}</span>`
+                                : `<span class="w-5 h-5 rounded-full bg-[#FFF5E0] text-coffee text-[10px] font-extrabold flex items-center justify-center">#${idx + 1}</span>`;
+
+                            return `
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-2 text-xs">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            ${rankBadge}
+                                            <span class="font-bold text-espresso truncate">${m.name}</span>
+                                        </div>
+                                        <div class="text-right shrink-0">
+                                            <span class="font-extrabold text-espresso">${m.qty}x</span>
+                                            <span class="text-[11px] text-coffeeLight ml-1">(${formatRupiah(m.revenue)})</span>
+                                        </div>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-[#FFF5E0] overflow-hidden">
+                                        <div class="h-full rounded-full bg-amberBrand" style="width: ${barWidth}%"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+
+                // Riwayat Transaksi
+                const txListEl = document.getElementById('rekapan-tx-list');
+                if (txListEl) {
+                    if (txList.length === 0) {
+                        txListEl.innerHTML = `
+                            <div class="text-center py-8 px-4 rounded-2xl bg-white border border-amberBrand/30">
+                                <div class="text-2xl mb-1">🧾</div>
+                                <p class="text-xs text-coffeeLight">Belum ada transaksi tercatat pada periode ini.</p>
+                            </div>
+                        `;
+                    } else {
+                        txListEl.innerHTML = txList.map(tx => `
+                            <div class="p-3.5 rounded-2xl bg-white border border-amberBrand/35 shadow-soft space-y-2">
+                                <div class="flex items-center justify-between gap-2 pb-2 border-b border-amberBrand/20">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="px-2 py-0.5 rounded-md ${tx.method === 'qris' ? 'bg-emerald-100 text-emerald-800' : 'bg-amberBrand/30 text-espresso'} text-[10px] font-extrabold uppercase">
+                                            ${tx.method === 'qris' ? 'QRIS' : 'Tunai'}
+                                        </span>
+                                        <span class="text-[11px] text-coffeeLight font-medium">${tx.dateLabel} • ${tx.time}</span>
+                                    </div>
+                                    <span class="font-extrabold text-sm text-espresso">${formatRupiah(tx.total)}</span>
+                                </div>
+
+                                <div class="space-y-1 text-xs text-coffee">
+                                    ${tx.items.map(it => `
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="truncate">${it.name} <strong class="text-espresso">x${it.qty}</strong></span>
+                                            <span class="text-coffeeLight shrink-0">${formatRupiah(it.subtotal)}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <div class="pt-2 border-t border-amberBrand/15 flex items-center justify-end gap-2">
+                                    <button type="button" onclick="window.copyTxReceipt('${tx.id}')" class="min-h-[32px] px-3 rounded-xl bg-[#FFF5E0] border border-amberBrand/45 text-[11px] font-bold text-espresso active:scale-95 cursor-pointer">
+                                        📋 Salin Struk
+                                    </button>
+                                    <button type="button" onclick="window.deleteTransaction('${tx.id}')" class="min-h-[32px] px-3 rounded-xl bg-red-50 border border-red-200 text-[11px] font-bold text-red-700 active:scale-95 cursor-pointer">
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            }
+
+            window.copyRekapanToWA = function () {
+                const { txList, modalList } = getFilteredRekapanData();
+                let totalOmzet = 0, totalTunai = 0, totalQris = 0;
+                const menuStats = {};
+
+                txList.forEach((tx) => {
+                    totalOmzet += tx.total;
+                    if (tx.method === 'qris') totalQris += tx.total;
+                    else totalTunai += tx.total;
+                    (tx.items || []).forEach((it) => {
+                        menuStats[it.name] = (menuStats[it.name] || 0) + it.qty;
+                    });
+                });
+
+                const totalModal = modalList.reduce((acc, m) => acc + (m.amount || 0), 0);
+                const laba = totalOmzet - totalModal;
+                const top3 = Object.entries(menuStats).sort((a, b) => b[1] - a[1]).slice(0, 3);
+
+                const periodeText = rekapanPeriod === 'today'
+                    ? new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+                    : 'Semua Waktu';
+
+                const lines = [];
+                lines.push('*REKAPAN KASIR — KEDAI SORE; SOR TALOK*');
+                lines.push(`_Periode: ${periodeText}_`);
+                lines.push('========================');
+                lines.push(`Total Transaksi: ${txList.length} trx`);
+                lines.push(`💵 Tunai: ${formatRupiah(totalTunai)}`);
+                lines.push(`📱 QRIS: ${formatRupiah(totalQris)}`);
+                lines.push(`*Total Omset: ${formatRupiah(totalOmzet)}*`);
+                lines.push(`🛒 Total Modal: ${formatRupiah(totalModal)}`);
+                lines.push(`*📈 Estimasi Laba: ${formatRupiah(laba)}*`);
+
+                if (top3.length > 0) {
+                    lines.push('------------------------');
+                    lines.push('*🏆 Menu Terlaris:*');
+                    top3.forEach(([name, qty], i) => {
+                        lines.push(`${i + 1}. ${name} (${qty}x)`);
+                    });
+                }
+
+                lines.push('========================');
+                copyToClipboard(lines.join('\n'), 'Rekapan berhasil disalin! Siap kirim ke WA.');
+            };
+
+            // =====================================================================
+            // 11. INISIALISASI EVENT & DOM READY
+            // =====================================================================
+            document.addEventListener('DOMContentLoaded', function () {
+                renderAllMenus();
+                updateSummaryUI();
+                updateTxBadges();
+
+                // Pencarian real-time
+                const searchInput = document.getElementById('menu-search');
+                const clearSearchBtn = document.getElementById('clear-search');
+                if (searchInput) {
+                    searchInput.addEventListener('input', function (e) {
+                        searchQuery = e.target.value.trim().toLowerCase();
+                        if (clearSearchBtn) {
+                            clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+                            clearSearchBtn.classList.toggle('flex', searchQuery.length > 0);
+                        }
+                        applyFilters();
+                    });
+                }
+                if (clearSearchBtn) {
+                    clearSearchBtn.addEventListener('click', function () {
+                        if (searchInput) searchInput.value = '';
+                        searchQuery = '';
+                        clearSearchBtn.classList.add('hidden');
+                        clearSearchBtn.classList.remove('flex');
+                        applyFilters();
+                        if (searchInput) searchInput.focus();
+                    });
+                }
+
+                // Input uang bayar di Bottom Sheet
+                const cashInput = document.getElementById('cash-received-input');
+                if (cashInput) {
+                    cashInput.addEventListener('input', updateChangeCalculation);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
